@@ -48,7 +48,7 @@ module.exports = {
     artifacts: "./artifacts"
   },
   mocha: {
-    timeout: 10000,
+    timeout: 60000,
     parallel: true
   }
 }

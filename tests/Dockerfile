@@ -3,12 +3,9 @@ FROM ubuntu:jammy
 
 ## Base tools installations
 RUN apt-get update && \
-	apt-get install -y software-properties-common apt-utils wget tree sudo && \
-	# ca-certificates is required for wget downloads, apt utils for ppa additions. Optimisations here don't end well
-	## Google direct
-	wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb && \
-	apt-get install -y --no-install-recommends ./google-chrome-stable_current_amd64.deb libxss1 netcat  && \
-	rm google-chrome-stable_current_amd64.deb && \
+	apt-get install -y software-properties-common apt-utils wget tree sudo netcat && \
+	# Install Chromium from apt instead of Chrome .deb
+	apt-get install -y chromium-browser && \
 	## Node ppa
 	wget -qO- https://deb.nodesource.com/setup_18.x | bash - && \
 	apt-get update && \
